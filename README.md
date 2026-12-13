@@ -13,7 +13,7 @@ Analisis dilakukan menggunakan Python untuk memahami karakteristik pelanggan, po
 ## 📊 Dashboard Preview
 
 <p align="center">
-  <img src="gambar 1" width="100%" alt="Dashboard Preview">
+  <img src="assets/gambar 1.png" width="100%">
 </p>
 
 ## 🎯 Project Objectives
