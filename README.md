@@ -9,8 +9,11 @@ Analisis dilakukan menggunakan Python untuk memahami karakteristik pelanggan, po
 
 ## 🖥️ Dashboard Preview
 
+
+## 📊 Dashboard Preview
+
 <p align="center">
-  <img src="assets/dashboard-preview.webp" width="100%" alt="Credit Card Default Dashboard">
+  <img src="gambar 1" width="100%" alt="Dashboard Preview">
 </p>
 
 ## 🎯 Project Objectives
