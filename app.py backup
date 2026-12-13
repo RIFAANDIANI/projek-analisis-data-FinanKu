@@ -1,0 +1,69 @@
+
+import streamlit as st
+import pandas as pd
+import plotly.express as px
+
+# Konfigurasi halaman
+st.set_page_config(
+    page_title="FinanKu Dashboard",
+    page_icon="💳",
+    layout="wide"
+)
+
+# Membaca dataset
+df = pd.read_csv("data/FinanKu Data All.csv")
+
+# Judul Dashboard
+st.title("💳 FinanKu - Dashboard Prediksi Gagal Bayar")
+st.write(
+    "Dashboard Analisis dan Prediksi "
+    "Gagal Bayar Kartu Kredit"
+)
+
+# Menghitung jumlah nasabah
+total_nasabah = len(df)
+
+total_gagal_bayar = (
+    df["Unpaid Tagging"] == 1
+).sum()
+
+total_tidak_gagal = (
+    df["Unpaid Tagging"] == 0
+).sum()
+
+persentase_gagal = (
+    total_gagal_bayar / total_nasabah
+) * 100
+
+# Menampilkan KPI
+col1, col2, col3, col4 = st.columns(4)
+
+col1.metric("Total Nasabah", f"{total_nasabah:,}")
+col2.metric("Gagal Bayar", f"{total_gagal_bayar:,}")
+col3.metric("Tidak Gagal Bayar", f"{total_tidak_gagal:,}")
+col4.metric("Gagal Bayar (%)", f"{persentase_gagal:.2f}%")
+
+st.divider()
+
+# Grafik distribusi gagal bayar
+st.subheader("Distribusi Status Pembayaran")
+
+status = df["Unpaid Tagging"].value_counts().reset_index()
+status.columns = ["Status", "Jumlah"]
+
+status["Status"] = status["Status"].map({
+    0: "Tidak Gagal Bayar",
+    1: "Gagal Bayar"
+})
+
+fig = px.pie(
+    status,
+    names="Status",
+    values="Jumlah",
+    hole=0.4,
+    title="Proporsi Status Pembayaran"
+)
+
+st.plotly_chart(fig, use_container_width=True)
+
+st.success("Dashboard FinanKu berhasil ditampilkan!")
